@@ -74,11 +74,18 @@ const App = () => {
   const handleSubmit = (event) => {
     event.preventDefault();
     setTitle(`Your name is: ${formData.firstName} ${formData.lastName}`);
-    setFormData({ firstName: '', lastName: '' });
+    setFormData({ 
+      firstName: '', 
+      lastName: '',
+      password: '',
+      passwordConfirmation: '',
+    });
   };
 
+  // -----------Form Button Validation ------------//
 
-
+  const formIsInvalid = Object.values(errors).some(Boolean);
+  const formHasMissingData = !Object.values(formData).every(Boolean);
   // -----------Return Code ------------//
   return (
     <>
@@ -126,7 +133,7 @@ const App = () => {
           />
           {errors.passwordConfirmation && <p className="error">{errors.passwordConfirmation}</p>}
         </div>
-        <button type="submit">Submit your name</button>
+        <button type="submit" disabled={formIsInvalid || formHasMissingData}>Submit your name</button>
       </form>
     </>
   );
